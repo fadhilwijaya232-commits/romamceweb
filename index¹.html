@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Romance Website ♥</title>
+  <style>
+    /* ----- Reset & Base ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 30%, #1a0b1f, #0d0512);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      margin: 0;
+    }
+
+    /* ----- Container utama ----- */
+    .love-tools {
+      max-width: 860px;
+      width: 100%;
+      background: rgba(255, 240, 245, 0.05);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border-radius: 64px;
+      padding: 36px 30px 44px;
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 180, 200, 0.08);
+      border: 1px solid rgba(255, 200, 220, 0.06);
+      transition: all 0.3s ease;
+    }
+
+    /* ----- Header ----- */
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+      position: relative;
+    }
+
+    .header .icon {
+      font-size: 3.6rem;
+      display: block;
+      margin-bottom: 2px;
+      filter: drop-shadow(0 0 20px #ff4d7a);
+      animation: pulse-heart 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse-heart {
+      0%,
+      100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 12px #ff4d7a);
+      }
+      50% {
+        transform: scale(1.08);
+        filter: drop-shadow(0 0 36px #ff1a5e);
+      }
+    }
+
+    .header h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffb3c6, #ff6b8a, #ff3b6f);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.5px;
+      text-shadow: 0 0 60px rgba(255, 60, 100, 0.15);
+    }
+
+    .header .sub {
+      color: rgba(255, 215, 225, 0.5);
+      font-size: 0.95rem;
+      margin-top: 2px;
+      letter-spacing: 2px;
+      font-weight: 300;
+    }
+
+    /* ----- Tabs ----- */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 6px;
+      border-radius: 60px;
+      margin-bottom: 28px;
+      border: 1px solid rgba(255, 200, 220, 0.06);
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 14px 8px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: rgba(255, 220, 230, 0.35);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .tab-btn:hover {
+      color: rgba(255, 220, 230, 0.7);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #ff4d7a, #c42d5a);
+      color: #fff;
+      box-shadow: 0 8px 28px rgba(255, 50, 90, 0.3);
+    }
+
+    .tab-btn .emoji {
+      font-size: 1.3rem;
+    }
+
+    /* ----- Panel ----- */
+    .panel {
+      display: none;
+      animation: fadeSlide 0.4s ease forwards;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      0% {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ----- Card ----- */
+    .card {
+      background: rgba(255, 245, 250, 0.03);
+      backdrop-filter: blur(8px);
+      border-radius: 36px;
+      padding: 28px 26px;
+      border: 1px solid rgba(255, 200, 220, 0.06);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #ffb0c8;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title .badge {
+      background: rgba(255, 80, 130, 0.12);
+      padding: 4px 16px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      color: #ff8aa8;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+    }
+
+    /* ----- Kuis ----- */
+    .quiz-option {
+      display: block;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 200, 220, 0.05);
+      border-radius: 24px;
+      padding: 16px 22px;
+      margin-bottom: 12px;
+      color: #f0dce4;
+      font-size: 1rem;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-weight: 500;
+    }
+
+    .quiz-option:hover {
+      background: rgba(255, 80, 130, 0.06);
+      border-color: rgba(255, 120, 160, 0.15);
+      transform: translateX(6px);
+    }
+
+    .quiz-option.selected {
+      background: rgba(255, 80, 130, 0.12);
+      border-color: #ff6b8a;
+      box-shadow: 0 0 24px rgba(255, 50, 90, 0.06);
+      color: #fff;
+    }
+
+    .quiz-option .letter {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      line-height: 30px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 40px;
+      margin-right: 16px;
+      font-weight: 700;
+      color: #ff8aa8;
+    }
+
+    .quiz-result {
+      margin-top: 22px;
+      padding: 24px;
+      background: rgba(255, 80, 130, 0.06);
+      border-radius: 28px;
+      border: 1px solid rgba(255, 120, 160, 0.08);
+      text-align: center;
+    }
+
+    .quiz-result .big {
+      font-size: 3.2rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .quiz-result .label {
+      color: #ffb0c8;
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+    .quiz-result .desc {
+      color: rgba(255, 200, 220, 0.6);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    /* ----- Generator Pesan + Pantun ----- */
+    .msg-display {
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 28px;
+      padding: 28px 24px;
+      margin: 18px 0 22px;
+      border-left: 4px solid #ff4d7a;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: #f7e2ec;
+      font-weight: 400;
+      letter-spacing: 0.2px;
+      flex-direction: column;
+    }
+
+    .msg-display .quote-icon {
+      font-size: 2.4rem;
+      opacity: 0.15;
+      margin: 0 6px;
+    }
+
+    .msg-display .msg-tag {
+      font-size: 0.7rem;
+      background: rgba(255, 80, 130, 0.1);
+      padding: 4px 16px;
+      border-radius: 40px;
+      color: #ff8aa8;
+      margin-top: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 200, 220, 0.06);
+      padding: 14px 28px;
+      border-radius: 60px;
+      color: #f0dce4;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 auto;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff4d7a, #c42d5a);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 8px 28px rgba(255, 50, 90, 0.2);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 36px rgba(255, 50, 90, 0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: rgba(255, 200, 220, 0.08);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 200, 220, 0.15);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    .tag-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .tag-group .tag-btn {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 200, 220, 0.05);
+      padding: 8px 20px;
+      border-radius: 40px;
+      color: rgba(255, 220, 230, 0.4);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+
+    .tag-group .tag-btn:hover {
+      background: rgba(255, 80, 130, 0.04);
+      color: #f0dce4;
+    }
+
+    .tag-group .tag-btn.active-tag {
+      background: rgba(255, 80, 130, 0.1);
+      border-color: #ff6b8a;
+      color: #fff;
+    }
+
+    /* ----- Love Meter ----- */
+    .meter-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 12px 0;
+    }
+
+    .meter-bar {
+      width: 100%;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 40px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 200, 220, 0.06);
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff4d7a, #ff2a5e, #ff1a4a);
+      border-radius: 40px;
+      transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 0 30px rgba(255, 50, 90, 0.2);
+    }
+
+    .meter-label {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #ffb0c8;
+      letter-spacing: 1px;
+    }
+
+    .meter-sub {
+      color: rgba(255, 200, 220, 0.4);
+      font-size: 0.85rem;
+    }
+
+    .meter-btn-group {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    /* ----- Mood ----- */
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 16px 0 10px;
+    }
+
+    .mood-item {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 200, 220, 0.04);
+      border-radius: 24px;
+      padding: 20px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      color: rgba(255, 220, 230, 0.35);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .mood-item:hover {
+      background: rgba(255, 80, 130, 0.04);
+      border-color: rgba(255, 120, 160, 0.1);
+      color: #f0dce4;
+    }
+
+    .mood-item.active {
+      background: rgba(255, 80, 130, 0.08);
+      border-color: #ff6b8a;
+      color: #fff;
+    }
+
+    .mood-item .mood-emoji {
+      font-size: 2.2rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .mood-display {
+      margin-top: 22px;
+      background: rgba(0, 0, 0, 0.15);
+      border-radius: 28px;
+      padding: 24px 20px;
+      text-align: center;
+      border-left: 4px solid #ff4d7a;
+    }
+
+    .mood-display .big-emoji {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .mood-display .mood-title {
+      color: #f7e2ec;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .mood-display .mood-desc {
+      color: rgba(255, 200, 220, 0.5);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    /* ----- Responsive ----- */
+    @media (max-width: 640px) {
+      .love-tools {
+        padding: 20px 14px 30px;
+        border-radius: 40px;
+      }
+      .header h1 {
+        font-size: 1.8rem;
+      }
+      .tab-btn {
+        font-size: 0.7rem;
+        padding: 12px 4px;
+        gap: 4px;
+      }
+      .tab-btn .emoji {
+        font-size: 1rem;
+      }
+      .card {
+        padding: 18px 14px;
+      }
+      .mood-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .btn {
+        padding: 12px 16px;
+        font-size: 0.85rem;
+      }
+      .msg-display {
+        font-size: 1rem;
+        padding: 20px 14px;
+        min-height: 100px;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .tabs {
+        flex-direction: column;
+        border-radius: 32px;
+        gap: 4px;
+      }
+      .tab-btn {
+        border-radius: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="love-tools" role="main">
+
+    <!-- Header -->
+    <div class="header">
+      <span class="icon">💖</span>
+      <h1>Romance Website</h1>
+      <div class="sub">✨ tools cinta modern &amp; interaktif</div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="quiz" role="tab" aria-selected="true">
+        <span class="emoji">🧠</span> Kuis
+      </button>
+      <button class="tab-btn" data-tab="messages" role="tab" aria-selected="false">
+        <span class="emoji">💌</span> Pesan
+      </button>
+      <button class="tab-btn" data-tab="meter" role="tab" aria-selected="false">
+        <span class="emoji">📊</span> Love Meter
+      </button>
+      <button class="tab-btn" data-tab="mood" role="tab" aria-selected="false">
+        <span class="emoji">🌹</span> Suasana
+      </button>
+    </div>
+
+    <!-- ===== PANEL 1: KUIS ===== -->
+    <div id="quiz" class="panel active" role="tabpanel">
+      <div class="card">
+        <div class="card-title">
+          ❤️ Kuis Cinta
+          <span class="badge">cocok buat kamu</span>
+        </div>
+
+        <div id="quizContainer">
+          <div id="questionText" style="font-size:1.1rem; color:#f0dce4; margin-bottom:20px; font-weight:500;">
+            Bagaimana perasaanmu saat melihat senyumnya?
+          </div>
+          <div id="optionsContainer"></div>
+          <button id="quizSubmitBtn" class="btn btn-primary" style="width:100%; margin-top:12px;">
+            💖 Lihat Hasil
+          </button>
+          <div id="quizResult" class="quiz-result" style="display:none;">
+            <span class="big" id="resultEmoji">🌹</span>
+            <div class="label" id="resultLabel">Kamu tipe romantis</div>
+            <div class="desc" id="resultDesc">Kamu percaya pada cinta yang tulus dan mendalam.</div>
+            <button id="quizResetBtn" class="btn btn-secondary" style="margin-top:14px; width:100%;">
+              🔄 Ulangi Kuis
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PANEL 2: PESAN + PANTUN ===== -->
+    <div id="messages" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="card-title">
+          💌 Pesan &amp; Pantun
+          <span class="badge">pilih kategori</span>
+        </div>
+
+        <div class="msg-display" id="messageDisplay">
+          <span class="quote-icon">“</span>
+          <span id="messageText">Klik tombol di bawah untuk mendapatkan pesan manis.</span>
+          <span class="quote-icon">”</span>
+          <span class="msg-tag" id="msgTagLabel">#romantis</span>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" id="generateMsgBtn">✨ Pesan Baru</button>
+          <button class="btn btn-secondary" id="copyMsgBtn">📋 Salin</button>
+        </div>
+
+        <div class="tag-group" id="tagGroup">
+          <button class="tag-btn active-tag" data-tag="romantis">🌹 Romantis</button>
+          <button class="tag-btn" data-tag="rindu">💭 Rindu</button>
+          <button class="tag-btn" data-tag="canda">😄 Canda</button>
+          <button class="tag-btn" data-tag="serius">💎 Serius</button>
+          <button class="tag-btn" data-tag="pantun">🎵 Pantun</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PANEL 3: LOVE METER ===== -->
+    <div id="meter" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="card-title">
+          📊 Love Meter
+          <span class="badge">seberapa besar?</span>
+        </div>
+
+        <div class="meter-container">
+          <div class="meter-bar">
+            <div class="meter-fill" id="meterFill" style="width:0%;"></div>
+          </div>
+          <div class="meter-label" id="meterLabel">0%</div>
+          <div class="meter-sub" id="meterSub">Klik tombol untuk mengukur</div>
+
+          <div class="meter-btn-group">
+            <button class="btn btn-primary" id="meterRandomBtn">🎲 Acak</button>
+            <button class="btn btn-secondary" id="meterHighBtn">💖 100%</button>
+            <button class="btn btn-secondary" id="meterMediumBtn">💕 50%</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PANEL 4: SUASANA ===== -->
+    <div id="mood" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="card-title">
+          🌹 Suasana Hati
+          <span class="badge">bagaimana perasaanmu?</span>
+        </div>
+
+        <div class="mood-grid" id="moodGrid">
+          <div class="mood-item active" data-mood="romantis">
+            <span class="mood-emoji">🥰</span> Romantis
+          </div>
+          <div class="mood-item" data-mood="rindu">
+            <span class="mood-emoji">😢</span> Rindu
+          </div>
+          <div class="mood-item" data-mood="bahagia">
+            <span class="mood-emoji">😊</span> Bahagia
+          </div>
+          <div class="mood-item" data-mood="galau">
+            <span class="mood-emoji">😕</span> Galau
+          </div>
+          <div class="mood-item" data-mood="bersemangat">
+            <span class="mood-emoji">🔥</span> Bersemangat
+          </div>
+          <div class="mood-item" data-mood="tenang">
+            <span class="mood-emoji">🌊</span> Tenang
+          </div>
+          <div class="mood-item" data-mood="berani">
+            <span class="mood-emoji">💪</span> Berani
+          </div>
+          <div class="mood-item" data-mood="sayang">
+            <span class="mood-emoji">💖</span> Sayang
+          </div>
+        </div>
+
+        <div class="mood-display" id="moodDisplay">
+          <span class="big-emoji" id="moodEmoji">🥰</span>
+          <div class="mood-title" id="moodTitle">Romantis</div>
+          <div class="mood-desc" id="moodDesc">Saatnya ungkapkan perasaan dengan kata-kata manis.</div>
+        </div>
+
+        <button class="btn btn-primary" style="width:100%; margin-top:16px;" id="moodSuggestBtn">
+          💬 Dapatkan Saran Romantis
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function() {
+      'use strict';
+
+      // ---- DATA ----
+
+      // Kuis (4 pertanyaan)
+      const quizData = [{
+        question: 'Bagaimana perasaanmu saat melihat senyumnya?',
+        options: ['Hati berdebar dan hangat', 'Rasanya dunia berhenti', 'Pengen memeluknya erat',
+          'Tersenyum tanpa sadar'
+        ],
+        result: { emoji: '🌹', label: 'Kamu tipe romantis sejati', desc: 'Kamu merasakan cinta dalam setiap detail kecil.' }
+      }, {
+        question: 'Apa hal pertama yang kamu pikirkan tentang dia?',
+        options: ['Kebaikan hatinya', 'Cara dia tersenyum', 'Kecerdasannya', 'Kehangatan pelukannya'],
+        result: { emoji: '💕', label: 'Kamu jatuh cinta pada karakternya', desc: 'Kamu menghargai lebih dari sekadar penampilan.' }
+      }, {
+        question: 'Bagaimana cara terbaik untuk menunjukkan cinta?',
+        options: ['Kata-kata manis setiap hari', 'Kejutan kecil', 'Waktu berkualitas bersama',
+          'Dukungan tanpa syarat'
+        ],
+        result: { emoji: '🌟', label: 'Kamu adalah pemberi cinta', desc: 'Kamu percaya cinta itu aksi, bukan hanya kata.' }
+      }, {
+        question: 'Apa makna cinta bagimu?',
+        options: ['Saling memahami', 'Selalu ada untuk satu sama lain', 'Tumbuh bersama', 'Menerima kekurangan'],
+        result: { emoji: '💎', label: 'Cinta bagimu adalah komitmen', desc: 'Kamu melihat cinta sebagai perjalanan yang dalam dan tulus.' }
+      }];
+
+      // Pesan + Pantun
+      const messagePool = {
+        romantis: [
+          'Cintaku padamu seperti lautan, tak bertepi dan tak pernah surut.',
+          'Setiap detik bersamamu adalah puisi yang takkan pernah usai.',
+          'Kamu adalah pelangi di hidupku yang penuh warna.',
+          'Aku jatuh cinta padamu, bukan karena siapa dirimu, tapi karena siapa aku saat bersamamu.',
+          'Jika cinta adalah sebuah buku, maka kamu adalah cerita terindah di setiap halamannya.'
+        ],
+        rindu: [
+          'Rindu ini berat, tapi indah karena kamu yang kurindu.',
+          'Jarak hanya menguji seberapa besar cinta kita.',
+          'Aku merindukan tawamu di setiap sudut hariku.',
+          'Rindu adalah cara hatiku memelukmu dari jauh.',
+          'Setiap malam, rindu ini tumbuh seperti bintang di langit.'
+        ],
+        canda: [
+          'Kalau cinta itu segelas kopi, kamu adalah gula yang bikin hidup manis.',
+          'Aku bukan pelawak, tapi kamu selalu bikin aku tersenyum.',
+          'Cinta kita seperti wifi, kadang putus tapi selalu nyambung lagi.',
+          'Aku cinta kamu... lebih dari ayam goreng!',
+          'Kamu tahu bedanya aku dan kopi? Kopi pahit, aku pahit kalau jauh dari kamu.'
+        ],
+        serius: [
+          'Aku ingin menjadi alasan senyummu setiap hari.',
+          'Di tengah dunia yang sibuk, kamu adalah ketenanganku.',
+          'Aku memilihmu hari ini, dan akan memilihmu lagi esok hari.',
+          'Cinta bukan tentang sempurna, tapi tentang tumbuh bersama.',
+          'Kamu adalah rumah yang selalu kutemukan di tengah hiruk-pikuk.'
+        ],
+        pantun: [
+          'Pergi ke pasar membeli nanas,\nManis rasanya bikin senang.\nKalau cinta sudah terpasang,\nHati dan jiwa jadi tenang.',
+          'Buah mangga di atas meja,\nDimakan bersama teh manis.\nKalau kamu jadi do\'a,\nHidupku indah penuh harmoni.',
+          'Ke hutan mencari kayu,\nKayu dibawa pulang ke rumah.\nCinta itu tak perlu ragu,\nJika tulus pasti bersua.',
+          'Beli kain di pasar Minggu,\nKainnya bagus warna biru.\nCinta kita jangan diragu,\nSaling percaya itu kunci utuh.',
+          'Pagi hari minum susu,\nSusu hangat bikin segar.\nKalau cinta sudah menyatu,\nHatiku senang tak terkira.'
+        ]
+      };
+
+      // Mood
+      const moodMessages = {
+        romantis: { emoji: '🥰', title: 'Romantis', desc: 'Saatnya ungkapkan perasaan dengan kata-kata manis.' },
+        rindu: { emoji: '😢', title: 'Rindu', desc: 'Rindu adalah tanda cinta yang masih menyala.' },
+        bahagia: { emoji: '😊', title: 'Bahagia', desc: 'Kebahagiaan sejati adalah saat berbagi dengan yang dicintai.' },
+        galau: { emoji: '😕', title: 'Galau', desc: 'Galau itu wajar, tapi jangan biarkan cinta redup karenanya.' },
+        bersemangat: { emoji: '🔥', title: 'Bersemangat', desc: 'Cinta yang membara akan selalu menemukan jalannya.' },
+        tenang: { emoji: '🌊', title: 'Tenang', desc: 'Cinta yang tenang adalah cinta yang dalam dan dewasa.' },
+        berani: { emoji: '💪', title: 'Berani', desc: 'Keberanian untuk mencintai adalah kekuatan terbesar.' },
+        sayang: { emoji: '💖', title: 'Sayang', desc: 'Sayang itu sederhana, hadir dan peduli.' }
+      };
+
+      // ---- STATE ----
+      let currentQuizIndex = 0;
+      let selectedOption = null;
+      let quizFinished = false;
+      let currentMood = 'romantis';
+      let currentMessageTag = 'romantis';
+
+      // ---- DOM REFS ----
+      const tabs = document.querySelectorAll('.tab-btn');
+      const panels = {
+        quiz: document.getElementById('quiz'),
+        messages: document.getElementById('messages'),
+        meter: document.getElementById('meter'),
+        mood: document.getElementById('mood')
+      };
+
+      // Quiz
+      const questionText = document.getElementById('questionText');
+      const optionsContainer = document.getElementById('optionsContainer');
+      const quizSubmitBtn = document.getElementById('quizSubmitBtn');
+      const quizResult = document.getElementById('quizResult');
+      const resultEmoji = document.getElementById('resultEmoji');
+      const resultLabel = document.getElementById('resultLabel');
+      const resultDesc = document.getElementById('resultDesc');
+      const quizResetBtn = document.getElementById('quizResetBtn');
+
+      // Messages
+      const messageText = document.getElementById('messageText');
+      const msgTagLabel = document.getElementById('msgTagLabel');
+      const generateMsgBtn = document.getElementById('generateMsgBtn');
+      const copyMsgBtn = document.getElementById('copyMsgBtn');
+      const tagBtns = document.querySelectorAll('.tag-btn');
+
+      // Meter
+      const meterFill = document.getElementById('meterFill');
+      const meterLabel = document.getElementById('meterLabel');
+      const meterSub = document.getElementById('meterSub');
+      const meterRandomBtn = document.getElementById('meterRandomBtn');
+      const meterHighBtn = document.getElementById('meterHighBtn');
+      const meterMediumBtn = document.getElementById('meterMediumBtn');
+
+      // Mood
+      const moodItems = document.querySelectorAll('.mood-item');
+      const moodEmoji = document.getElementById('moodEmoji');
+      const moodTitle = document.getElementById('moodTitle');
+      const moodDesc = document.getElementById('moodDesc');
+      const moodSuggestBtn = document.getElementById('moodSuggestBtn');
+
+      // ---- FUNCTIONS ----
+
+      // Tabs
+      function switchTab(tabId) {
+        tabs.forEach(btn => {
+          const isActive = btn.dataset.tab === tabId;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', isActive);
+        });
+        Object.keys(panels).forEach(key => {
+          panels[key].classList.toggle('active', key === tabId);
+        });
+      }
+
+      tabs.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          switchTab(this.dataset.tab);
+        });
+      });
+
+      // ---- QUIZ ----
+      function renderQuiz(index) {
+        const q = quizData[index];
+        if (!q) return;
+        questionText.textContent = q.question;
+        optionsContainer.innerHTML = '';
+        q.options.forEach((opt, i) => {
+          const div = document.createElement('div');
+          div.className = 'quiz-option';
+          div.innerHTML = `<span class="letter">${String.fromCharCode(65 + i)}</span> ${opt}`;
+          div.dataset.index = i;
+          div.addEventListener('click', function() {
+            if (quizFinished) return;
+            document.querySelectorAll('.quiz-option').forEach(el => el.classList.remove('selected'));
+            this.classList.add('selected');
+            selectedOption = parseInt(this.dataset.index);
+          });
+          optionsContainer.appendChild(div);
+        });
+        quizResult.style.display = 'none';
+        quizSubmitBtn.style.display = 'block';
+        quizFinished = false;
+        selectedOption = null;
+      }
+
+      function showQuizResult() {
+        if (selectedOption === null) {
+          alert('Pilih salah satu jawaban dulu ya 💕');
+          return;
+        }
+        const q = quizData[currentQuizIndex];
+        quizResult.style.display = 'block';
+        resultEmoji.textContent = q.result.emoji;
+        resultLabel.textContent = q.result.label;
+        resultDesc.textContent = q.result.desc;
+        quizSubmitBtn.style.display = 'none';
+        quizFinished = true;
+      }
+
+      function resetQuiz() {
+        currentQuizIndex = Math.floor(Math.random() * quizData.length);
+        renderQuiz(currentQuizIndex);
+        quizResult.style.display = 'none';
+        quizSubmitBtn.style.display = 'block';
+        quizFinished = false;
+        selectedOption = null;
+        document.querySelectorAll('.quiz-option').forEach(el => el.classList.remove('selected'));
+      }
+
+      quizSubmitBtn.addEventListener('click', showQuizResult);
+      quizResetBtn.addEventListener('click', resetQuiz);
+      resetQuiz();
+
+      // ---- MESSAGES ----
+      function getRandomMessage(tag) {
+        const pool = messagePool[tag] || messagePool.romantis;
+        return pool[Math.floor(Math.random() * pool.length)];
+      }
+
+      function updateMessage(tag) {
+        const msg = getRandomMessage(tag);
+        messageText.textContent = msg;
+        currentMessageTag = tag;
+        const tagNames = {
+          romantis: '#romantis',
+          rindu: '#rindu',
+          canda: '#canda',
+          serius: '#serius',
+          pantun: '#pantun'
+        };
+        msgTagLabel.textContent = tagNames[tag] || '#romantis';
+        // highlight tag
+        tagBtns.forEach(b => b.classList.remove('active-tag'));
+        document.querySelector(`.tag-btn[data-tag="${tag}"]`)?.classList.add('active-tag');
+      }
+
+      generateMsgBtn.addEventListener('click', function() {
+        updateMessage(currentMessageTag);
+      });
+
+      tagBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const tag = this.dataset.tag;
+          updateMessage(tag);
+        });
+      });
+
+      copyMsgBtn.addEventListener('click', function() {
+        const text = messageText.textContent;
+        if (text && text !== 'Klik tombol di bawah untuk mendapatkan pesan manis.') {
+          navigator.clipboard.writeText(text).then(() => {
+            alert('💌 Pesan berhasil disalin!');
+          }).catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+            alert('💌 Pesan berhasil disalin!');
+          });
+        } else {
+          alert('Hasilkan pesan dulu ya 😊');
+        }
+      });
+
+      updateMessage('romantis');
+
+      // ---- LOVE METER ----
+      function setMeter(value) {
+        const val = Math.min(100, Math.max(0, value));
+        meterFill.style.width = val + '%';
+        meterLabel.textContent = val + '%';
+        if (val >= 80) meterSub.textContent = '💖 Cinta yang luar biasa!';
+        else if (val >= 50) meterSub.textContent = '💕 Cinta yang hangat dan tulus.';
+        else if (val >= 20) meterSub.textContent = '💗 Masih ada ruang untuk tumbuh.';
+        else meterSub.textContent = '💔 Cinta butuh waktu dan perhatian.';
+      }
+
+      function randomMeter() {
+        const val = Math.floor(Math.random() * 101);
+        setMeter(val);
+      }
+
+      meterRandomBtn.addEventListener('click', randomMeter);
+      meterHighBtn.addEventListener('click', () => setMeter(100));
+      meterMediumBtn.addEventListener('click', () => setMeter(50));
+
+      // ---- MOOD ----
+      function setMood(moodKey) {
+        currentMood = moodKey;
+        const data = moodMessages[moodKey] || moodMessages.romantis;
+        moodEmoji.textContent = data.emoji;
+        moodTitle.textContent = data.title;
+        moodDesc.textContent = data.desc;
+        moodItems.forEach(item => {
+          const isActive = item.dataset.mood === moodKey;
+          item.classList.toggle('active', isActive);
+        });
+      }
+
+      moodItems.forEach(item => {
+        item.addEventListener('click', function() {
+          setMood(this.dataset.mood);
+        });
+      });
+
+      moodSuggestBtn.addEventListener('click', function() {
+        const tagMap = {
+          romantis: 'romantis',
+          rindu: 'rindu',
+          bahagia: 'romantis',
+          galau: 'serius',
+          bersemangat: 'canda',
+          tenang: 'romantis',
+          berani: 'serius',
+          sayang: 'romantis'
+        };
+        const tag = tagMap[currentMood] || 'romantis';
+        const msg = getRandomMessage(tag);
+        alert(`💬 Saran untukmu (${moodMessages[currentMood].title}):\n\n“${msg}”`);
+      });
+
+      setMood('romantis');
+
+      console.log('♥ Romance Website siap!');
+    })();
+  </script>
+</body>
+</html>
